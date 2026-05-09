@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "io.grpc.examples.temperatureservice";
+option java_outer_classname = "TemperatureServiceProto";
+option objc_class_prefix = "TEMP";
+
+package temperature_service;
+
+service TemperatureService {
+  // Retorna a leitura mais recente armazenada
+  rpc GetLatestReading (EmptyMessage) returns (TemperatureReading);
+  // Retorna o histórico das últimas N horas
+  rpc GetHistory (HistoryRequest) returns (TemperatureHistory);
+  // Retorna estatísticas (min/max/média) das últimas N horas
+  rpc GetStats (StatsRequest) returns (TemperatureStats);
+}
+
+message EmptyMessage {}
+
+message TemperatureReading {
+  string sensor_id  = 1;
+  float  temperature = 2;
+  float  avg_2h      = 3;
+  string timestamp   = 4;
+}
+
+message HistoryRequest {
+  int32 hours = 1;
+}
+
+message TemperatureHistory {
+  repeated TemperatureReading readings = 1;
+}
+
+message StatsRequest {
+  int32 hours = 1;
+}
+
+message TemperatureStats {
+  float  min_temp = 1;
+  float  max_temp = 2;
+  float  avg_temp = 3;
+  int32  count    = 4;
+  string period   = 5;
+}
